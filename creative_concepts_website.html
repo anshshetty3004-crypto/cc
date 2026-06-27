@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Concepts — Interior & Exterior Design, Mumbai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#F8F5F0;
+  --warm-white:#FDFCFA;
+  --charcoal:#1C1C1C;
+  --mid:#5A5A5A;
+  --light:#A8A89A;
+  --gold:#B89B6A;
+  --gold-light:#D4BC94;
+  --border-c:#E8E2D8;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--warm-white);color:var(--charcoal);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(253,252,250,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-c);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:72px}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;letter-spacing:0.12em;text-transform:uppercase;color:var(--charcoal)}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{font-size:13px;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);transition:color 0.2s}
+.nav-links a:hover{color:var(--charcoal)}
+.nav-cta{background:var(--charcoal);color:#fff !important;padding:10px 24px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;font-weight:400;border-radius:2px;transition:background 0.2s}
+.nav-cta:hover{background:var(--gold) !important}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 64px 80px 80px;background:var(--cream)}
+.hero-eyebrow{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--gold)}
+h1{font-family:'Cormorant Garamond',serif;font-size:62px;font-weight:300;line-height:1.08;letter-spacing:-0.01em;color:var(--charcoal);margin-bottom:32px}
+h1 em{font-style:italic;color:var(--gold)}
+.hero-desc{font-size:15px;line-height:1.75;color:var(--mid);max-width:380px;margin-bottom:48px}
+.hero-actions{display:flex;gap:16px;align-items:center}
+.btn-primary{background:var(--charcoal);color:#fff;padding:14px 32px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;border-radius:2px;transition:all 0.2s;cursor:pointer;display:inline-block}
+.btn-primary:hover{background:var(--gold)}
+.btn-ghost{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);display:flex;align-items:center;gap:8px;border-bottom:1px solid transparent;padding-bottom:2px;transition:all 0.2s;cursor:pointer}
+.btn-ghost:hover{color:var(--charcoal);border-color:var(--charcoal)}
+.hero-right{position:relative;overflow:hidden}
+.hero-img-grid{display:grid;grid-template-rows:1fr 1fr;height:100%;gap:3px}
+.img-slot{width:100%;height:100%;overflow:hidden}
+.img-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-stats{display:flex;gap:40px;margin-top:52px;padding-top:48px;border-top:1px solid var(--border-c)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;line-height:1;color:var(--charcoal)}
+.stat-label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--light);margin-top:4px}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--charcoal);padding:16px 0;overflow:hidden}
+.marquee-inner{display:flex;animation:marquee 22s linear infinite;white-space:nowrap}
+.marquee-item{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);padding:0 48px;display:inline-flex;align-items:center;gap:48px;flex-shrink:0}
+.marquee-dot{width:4px;height:4px;background:var(--gold);border-radius:50%;display:inline-block}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:100px 80px}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px}
+.section-tag{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.section-tag::before{content:'';display:block;width:24px;height:1px;background:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;line-height:1.15;color:var(--charcoal)}
+.section-link{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);display:flex;align-items:center;gap:8px;transition:color 0.2s;cursor:pointer;flex-shrink:0;margin-bottom:4px}
+.section-link:hover{color:var(--gold)}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.service-card{background:var(--cream);padding:48px 36px;position:relative;overflow:hidden;transition:transform 0.3s}
+.service-card:hover{transform:translateY(-4px)}
+.service-num{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:var(--border-c);line-height:1;margin-bottom:24px;transition:color 0.3s}
+.service-card:hover .service-num{color:var(--gold-light)}
+.service-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;margin-bottom:16px;color:var(--charcoal)}
+.service-desc{font-size:14px;line-height:1.7;color:var(--mid)}
+.service-arrow{position:absolute;bottom:36px;right:36px;width:40px;height:40px;border:1px solid var(--border-c);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--light);transition:all 0.3s}
+.service-card:hover .service-arrow{border-color:var(--gold);background:var(--gold);color:#fff}
+
+/* PORTFOLIO */
+.portfolio-section{padding:0 0 100px;background:var(--warm-white)}
+.portfolio-header{padding:100px 80px 64px}
+.portfolio-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:420px 320px;gap:3px}
+.port-img{overflow:hidden;position:relative;cursor:pointer}
+.port-bg{width:100%;height:100%;background-size:cover;background-position:center;transition:transform 0.6s ease}
+.port-img:hover .port-bg{transform:scale(1.04)}
+.port-1{grid-row:1/3}
+.port-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,28,28,0.65) 0%,transparent 50%);opacity:0;transition:opacity 0.4s;display:flex;align-items:flex-end;padding:28px}
+.port-img:hover .port-overlay{opacity:1}
+.port-label{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.9)}
+
+/* ABOUT */
+.about-section{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.about-img{background:url('http://creativeconcepts.services/img/projects/original-size/18.webp') center/cover no-repeat}
+.about-content{padding:80px;background:var(--charcoal)}
+.about-section .section-tag{color:var(--gold-light)}
+.about-section .section-tag::before{background:var(--gold-light)}
+.about-section h2{color:#fff;margin-bottom:28px}
+.about-text{font-size:15px;line-height:1.8;color:#A8A89A;margin-bottom:36px}
+blockquote{border-left:2px solid var(--gold);padding-left:20px;margin:36px 0;font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--gold-light);line-height:1.5}
+.about-details{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.detail-item{border-top:1px solid rgba(255,255,255,0.1);padding-top:16px}
+.detail-label{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--light);margin-bottom:6px}
+.detail-val{font-size:14px;color:#ddd}
+
+/* TESTIMONIALS */
+.testimonials{padding:100px 80px;background:var(--cream)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:64px}
+.testimonial-card{background:var(--warm-white);padding:40px 36px}
+.stars{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:24px}
+.testimonial-text{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;line-height:1.55;color:var(--charcoal);margin-bottom:28px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:14px;border-top:1px solid var(--border-c);padding-top:24px}
+.author-avatar{width:40px;height:40px;border-radius:50%;background:var(--charcoal);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#fff;flex-shrink:0}
+.author-name{font-size:14px;font-weight:500;color:var(--charcoal)}
+.author-role{font-size:12px;color:var(--light)}
+
+/* CTA BANNER */
+.cta-banner{background:var(--charcoal);padding:100px 80px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:80px}
+.cta-banner h2{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:#fff;line-height:1.1}
+.cta-banner h2 em{color:var(--gold-light);font-style:italic}
+.cta-tag{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.cta-tag::before{content:'';display:block;width:24px;height:1px;background:var(--gold-light)}
+.btn-gold{background:var(--gold);color:#fff;padding:16px 40px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;border-radius:2px;transition:background 0.2s;display:inline-block;cursor:pointer}
+.btn-gold:hover{background:var(--gold-light)}
+.cta-contact{margin-top:16px;font-size:13px;color:#666;text-align:center}
+.cta-contact a{color:var(--gold-light)}
+
+/* FOOTER */
+footer{background:#111;padding:64px 80px 32px;color:#888}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;letter-spacing:0.1em;color:#fff;margin-bottom:16px}
+.footer-tagline{font-size:13px;line-height:1.7;color:#555;max-width:220px}
+.footer-col h4{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#444;margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{font-size:13px;color:#555;transition:color 0.2s}
+.footer-col ul li a:hover{color:var(--gold-light)}
+.footer-contact p{font-size:13px;color:#555;line-height:1.9}
+.footer-bottom{border-top:1px solid #222;padding-top:28px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:12px;color:#333}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{height:50vh}
+  .hero-left{padding:60px 40px}
+  h1{font-size:48px}
+  .section{padding:80px 40px}
+  .portfolio-header{padding:80px 40px 48px}
+  .about-section{grid-template-columns:1fr}
+  .about-img{min-height:400px}
+  .about-content{padding:60px 40px}
+  .cta-banner{grid-template-columns:1fr;gap:40px;padding:80px 40px}
+  footer{padding:60px 40px 28px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  nav{padding:0 24px}
+  .nav-links{gap:20px}
+}
+@media(max-width:768px){
+  .services-grid{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .port-1{grid-row:auto}
+  .testimonials-grid{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+  .section-header{flex-direction:column;align-items:flex-start;gap:16px}
+  .footer-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Creative Concepts</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="#">Journal</a>
+    <a href="contact.html" class="nav-cta">Start a project</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Mumbai · Est. 2009</div>
+    <h1>Spaces that <em>tell</em> your story</h1>
+    <p class="hero-desc">We craft considered interior and exterior environments that balance innovation with livability — from concept to completion, across Mumbai and beyond.</p>
+    <div class="hero-actions">
+      <a href="portfolio.html" class="btn-primary">Explore our work</a>
+      <a href="about.html" class="btn-ghost">Our process →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years of craft</div>
+      </div>
+      <div>
+        <div class="stat-num">874</div>
+        <div class="stat-label">Projects delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">158</div>
+        <div class="stat-label">Happy clients</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="img-slot">
+        <img src="http://creativeconcepts.services/img/projects/original-size/41.webp" alt="Interior project by Creative Concepts">
+      </div>
+      <div class="img-slot">
+        <img src="http://creativeconcepts.services/img/projects/original-size/53.webp" alt="Exterior project by Creative Concepts">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">Interior Design <span class="marquee-dot"></span> Exterior Design <span class="marquee-dot"></span> Architectural Concepts <span class="marquee-dot"></span> Space Planning <span class="marquee-dot"></span> Renovation <span class="marquee-dot"></span> 3D Visualization <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Interior Design <span class="marquee-dot"></span> Exterior Design <span class="marquee-dot"></span> Architectural Concepts <span class="marquee-dot"></span> Space Planning <span class="marquee-dot"></span> Renovation <span class="marquee-dot"></span> 3D Visualization <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" style="background:var(--warm-white)">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">What we do</div>
+      <h2>Design across<br>every dimension</h2>
+    </div>
+    <a href="#" class="section-link">All services →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">Interior Design</div>
+      <p class="service-desc">From concept to completion, we design living and working interiors that feel intentional — layering texture, light, and proportion to create spaces that endure.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Exterior & Façade</div>
+      <p class="service-desc">We approach exteriors with the same care as interiors — considering materiality, climate, and context to shape buildings that belong to their surroundings.</p>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Space Planning</div>
+      <p class="service-desc">Thoughtful layouts that optimize how you live and work. We analyze flow, light, and function to make every square foot count.</p>
+      <div class="service-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-section">
+  <div class="portfolio-header">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Selected work</div>
+        <h2>Projects we're<br>proud of</h2>
+      </div>
+      <a href="portfolio.html" class="section-link">View all projects →</a>
+    </div>
+  </div>
+  <div class="portfolio-grid">
+    <div class="port-img port-1">
+      <div class="port-bg" style="background-image:url('http://creativeconcepts.services/img/projects/original-size/13.webp');height:100%"></div>
+      <div class="port-overlay"><div class="port-label">Residential Interior · Andheri</div></div>
+    </div>
+    <div class="port-img">
+      <div class="port-bg" style="background-image:url('http://creativeconcepts.services/img/projects/original-size/43.webp');height:100%"></div>
+      <div class="port-overlay"><div class="port-label">Living Room · Bandra</div></div>
+    </div>
+    <div class="port-img">
+      <div class="port-bg" style="background-image:url('http://creativeconcepts.services/img/projects/original-size/b10.jpg');height:100%"></div>
+      <div class="port-overlay"><div class="port-label">Bedroom Suite · Juhu</div></div>
+    </div>
+    <div class="port-img">
+      <div class="port-bg" style="background-image:url('http://creativeconcepts.services/img/projects/original-size/50.webp');height:100%"></div>
+      <div class="port-overlay"><div class="port-label">Modern Apartment · Powai</div></div>
+    </div>
+    <div class="port-img">
+      <div class="port-bg" style="background-image:url('http://creativeconcepts.services/img/projects/original-size/b5.jpg');height:100%"></div>
+      <div class="port-overlay"><div class="port-label">Exterior · South Mumbai</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="about-img"></div>
+  <div class="about-content">
+    <div class="section-tag">Our philosophy</div>
+    <h2>Design that respects<br>how people live</h2>
+    <p class="about-text">Based in Andheri West, Mumbai, Creative Concepts has spent over 15 years turning client visions into environments that feel genuinely right — not just visually impressive, but deeply livable. Every project begins with listening.</p>
+    <blockquote>"Change is an opportunity. We want to lead people towards durable solutions and designs that enhance feelings of closeness, wellbeing, and happiness."</blockquote>
+    <div class="about-details">
+      <div class="detail-item">
+        <div class="detail-label">Location</div>
+        <div class="detail-val">Andheri West, Mumbai</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Email</div>
+        <div class="detail-val">mayuradw@yahoo.co.in</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Phone</div>
+        <div class="detail-val">022 4265 4353</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Awards</div>
+        <div class="detail-val">10 industry honours</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Client voices</div>
+      <h2>What our clients say</h2>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Creative Concepts transformed our living space with a perfect blend of architecture and interior design. Their attention to detail made our home a true masterpiece."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AP</div>
+        <div>
+          <div class="author-name">Ankita Pandy</div>
+          <div class="author-role">Residential client</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Their architectural expertise and stylish interior solutions exceeded our expectations. Our office is now a showcase of professionalism and creativity."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">PG</div>
+        <div>
+          <div class="author-name">Pawan Gupta</div>
+          <div class="author-role">Commercial client</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Creative Concepts took our dream home from vision to reality. Their thoughtful design created a space that truly reflects our style and personality."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">NB</div>
+        <div>
+          <div class="author-name">Nupur Bhushan</div>
+          <div class="author-role">Residential client</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div>
+    <div class="cta-tag">Start something new</div>
+    <h2>Have a project<br>in <em>mind?</em></h2>
+  </div>
+  <div>
+    <a href="contact.html" class="btn-gold">Let's discuss</a>
+    <div class="cta-contact">Or call us: <a href="tel:02242654353">022 4265 4353</a></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Creative Concepts</div>
+      <p class="footer-tagline">Interior & exterior design studio based in Andheri West, Mumbai. Crafting spaces since 2009.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Studio</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="#">Journal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Interior design</a></li>
+        <li><a href="#">Exterior & façade</a></li>
+        <li><a href="#">Space planning</a></li>
+        <li><a href="#">3D visualization</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact</h4>
+      <p>34/1 Om Heera Panna<br>Andheri West, Mumbai<br><br>
+      <a href="mailto:mayuradw@yahoo.co.in" style="color:var(--gold-light)">mayuradw@yahoo.co.in</a><br>
+      <a href="tel:02242654353" style="color:var(--gold-light)">022 4265 4353</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Creative Concepts. All rights reserved.</div>
+    <div class="footer-copy">Andheri West, Mumbai, India</div>
+  </div>
+</footer>
+
+</body>
+</html>
